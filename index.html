@@ -10,60 +10,68 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, sans-serif;
+    scroll-behavior:smooth;
 }
 
 body{
-    background:#f5fff5;
+    font-family:'Segoe UI',sans-serif;
+    background:#f5f7f2;
     color:#333;
 }
 
-header{
+.hero{
     height:100vh;
-    background:
-    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
-    url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854');
+    background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80");
     background-size:cover;
     background-position:center;
     display:flex;
-    flex-direction:column;
     justify-content:center;
     align-items:center;
-    color:white;
     text-align:center;
+    color:white;
     padding:20px;
 }
 
-header h1{
-    font-size:3rem;
+.hero-content{
+    animation:fadeIn 2s;
 }
 
-header p{
-    font-size:1.3rem;
-    margin-top:15px;
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
 }
 
-button{
-    margin-top:25px;
-    padding:15px 30px;
-    border:none;
-    border-radius:30px;
+.hero p{
+    font-size:1.4rem;
+    max-width:800px;
+    margin:auto;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 35px;
     background:#4CAF50;
     color:white;
-    cursor:pointer;
-    font-size:1rem;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
 }
 
-button:hover{
-    background:#2E7D32;
+.btn:hover{
+    background:#2e7d32;
+    transform:scale(1.05);
 }
 
 nav{
-    background:#1B5E20;
+    background:#1b5e20;
     padding:15px;
     text-align:center;
     position:sticky;
     top:0;
+    z-index:1000;
 }
 
 nav a{
@@ -74,28 +82,34 @@ nav a{
 }
 
 section{
-    padding:70px 10%;
+    padding:80px 10%;
 }
 
 h2{
     text-align:center;
     margin-bottom:30px;
-    color:#2E7D32;
+    color:#2e7d32;
+    font-size:2.2rem;
+}
+
+.sobre{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+    font-size:1.1rem;
 }
 
 .cards{
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-    justify-content:center;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
 }
 
 .card{
     background:white;
-    width:300px;
     padding:25px;
     border-radius:15px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
     transition:.3s;
 }
 
@@ -103,9 +117,26 @@ h2{
     transform:translateY(-10px);
 }
 
+.numeros{
+    background:#2e7d32;
+    color:white;
+}
+
+.grid-numeros{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.numero{
+    font-size:3rem;
+    font-weight:bold;
+}
+
 .galeria{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
     gap:20px;
 }
 
@@ -114,7 +145,7 @@ h2{
     height:250px;
     object-fit:cover;
     border-radius:15px;
-    transition:.3s;
+    transition:.4s;
 }
 
 .galeria img:hover{
@@ -122,86 +153,127 @@ h2{
 }
 
 footer{
-    background:#1B5E20;
+    background:#1b5e20;
     color:white;
     text-align:center;
-    padding:25px;
+    padding:30px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>🌱 Agro Forte, Futuro Sustentável</h1>
-    <p>Equilíbrio entre produção e meio ambiente</p>
-    <button onclick="mensagem()">Saiba Mais</button>
-</header>
+<section class="hero">
+    <div class="hero-content">
+        <h1>🌱 Agro Forte, Futuro Sustentável</h1>
+        <p>
+            Produção agrícola responsável, tecnologia no campo e preservação ambiental
+            caminhando juntas para construir um futuro melhor.
+        </p>
+
+        <a href="#sobre" class="btn">Explorar</a>
+    </div>
+</section>
 
 <nav>
     <a href="#sobre">Sobre</a>
     <a href="#beneficios">Benefícios</a>
+    <a href="#numeros">Dados</a>
     <a href="#galeria">Galeria</a>
 </nav>
 
 <section id="sobre">
-    <h2>Sobre o Tema</h2>
-    <p style="text-align:center; max-width:900px; margin:auto;">
-        O agronegócio sustentável busca aumentar a produção de alimentos
-        utilizando tecnologias modernas e práticas responsáveis que preservam
-        a água, o solo e a biodiversidade. Produzir e conservar podem caminhar juntos.
-    </p>
+    <h2>O Agro do Futuro</h2>
+
+    <div class="sobre">
+        O agronegócio moderno utiliza inovação, sustentabilidade e gestão inteligente
+        para produzir mais alimentos com menor impacto ambiental. O equilíbrio entre
+        produção e preservação é essencial para garantir recursos às futuras gerações.
+    </div>
 </section>
 
 <section id="beneficios">
-    <h2>Benefícios do Agro Sustentável</h2>
+    <h2>Benefícios da Sustentabilidade</h2>
 
     <div class="cards">
+
         <div class="card">
-            <h3>🌾 Maior Produção</h3>
-            <p>Tecnologias modernas aumentam a eficiência no campo.</p>
+            <h3>🌾 Alta Produtividade</h3>
+            <p>Tecnologias modernas aumentam a eficiência e a qualidade da produção.</p>
         </div>
 
         <div class="card">
-            <h3>💧 Economia de Água</h3>
-            <p>Sistemas inteligentes reduzem desperdícios.</p>
+            <h3>💧 Uso Consciente da Água</h3>
+            <p>Sistemas de irrigação inteligentes reduzem desperdícios.</p>
         </div>
 
         <div class="card">
             <h3>🌳 Preservação Ambiental</h3>
-            <p>Proteção das florestas, do solo e dos recursos naturais.</p>
+            <p>Proteção do solo, das florestas e da biodiversidade.</p>
         </div>
+
+        <div class="card">
+            <h3>🚜 Inovação no Campo</h3>
+            <p>Máquinas modernas e agricultura de precisão aumentam os resultados.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="numeros" id="numeros">
+    <h2 style="color:white;">Impacto do Agro</h2>
+
+    <div class="grid-numeros">
+
+        <div>
+            <div class="numero">100%</div>
+            <p>Compromisso com o Futuro</p>
+        </div>
+
+        <div>
+            <div class="numero">🌱</div>
+            <p>Sustentabilidade</p>
+        </div>
+
+        <div>
+            <div class="numero">🚜</div>
+            <p>Tecnologia</p>
+        </div>
+
+        <div>
+            <div class="numero">🌎</div>
+            <p>Preservação Ambiental</p>
+        </div>
+
     </div>
 </section>
 
 <section id="galeria">
-    <h2>Galeria do Campo</h2>
+    <h2>Galeria</h2>
 
     <div class="galeria">
-        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854">
-        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef">
-        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399">
-        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80">
     </div>
 </section>
 
-<section>
-    <h2>Mensagem Final</h2>
-    <p style="text-align:center; max-width:900px; margin:auto;">
-        Um agro forte é aquele que produz alimentos, gera empregos e riqueza,
-        mas também preserva o meio ambiente para as futuras gerações.
-    </p>
-</section>
-
 <footer>
-    <p>© 2025 - Agro Forte, Futuro Sustentável</p>
+    <h3>Agro Forte, Futuro Sustentável</h3>
+    <p>Equilíbrio entre produção e meio ambiente.</p>
 </footer>
-
-<script>
-function mensagem(){
-    alert("Produzir com responsabilidade é garantir um futuro sustentável para todos! 🌱");
-}
-</script>
 
 </body>
 </html>
