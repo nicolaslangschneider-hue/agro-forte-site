@@ -6,100 +6,126 @@
 <title>Agro Forte, Futuro Sustentável</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4fff4;
-    line-height: 1.6;
+body{
+    background:#f5fff5;
+    color:#333;
 }
 
-header {
-    background: linear-gradient(to right, #2e7d32, #66bb6a);
-    color: white;
-    text-align: center;
-    padding: 40px;
+header{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    padding:20px;
 }
 
-nav {
-    background-color: #1b5e20;
-    padding: 15px;
-    text-align: center;
+header h1{
+    font-size:3rem;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 15px;
-    font-weight: bold;
+header p{
+    font-size:1.3rem;
+    margin-top:15px;
 }
 
-nav a:hover {
-    color: #c8e6c9;
+button{
+    margin-top:25px;
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:#4CAF50;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
 }
 
-#hero {
-    text-align: center;
-    padding: 80px 20px;
-    color: white;
-    background-image: url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854');
-    background-size: cover;
-    background-position: center;
+button:hover{
+    background:#2E7D32;
 }
 
-#hero h2 {
-    font-size: 2.5rem;
+nav{
+    background:#1B5E20;
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
 }
 
-#hero p {
-    max-width: 700px;
-    margin: 20px auto;
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
 }
 
-button {
-    background-color: #43a047;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
+section{
+    padding:70px 10%;
 }
 
-button:hover {
-    background-color: #2e7d32;
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#2E7D32;
 }
 
-section {
-    padding: 50px 20px;
-    text-align: center;
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
 }
 
-.cards {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 20px;
+.card{
+    background:white;
+    width:300px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:.3s;
 }
 
-.card {
-    background: white;
-    width: 280px;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+.card:hover{
+    transform:translateY(-10px);
 }
 
-footer {
-    background-color: #1b5e20;
-    color: white;
-    text-align: center;
-    padding: 20px;
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.galeria img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.galeria img:hover{
+    transform:scale(1.05);
+}
+
+footer{
+    background:#1B5E20;
+    color:white;
+    text-align:center;
+    padding:25px;
 }
 </style>
 </head>
@@ -109,25 +135,21 @@ footer {
 <header>
     <h1>🌱 Agro Forte, Futuro Sustentável</h1>
     <p>Equilíbrio entre produção e meio ambiente</p>
+    <button onclick="mensagem()">Saiba Mais</button>
 </header>
 
 <nav>
     <a href="#sobre">Sobre</a>
     <a href="#beneficios">Benefícios</a>
-    <a href="#sustentabilidade">Sustentabilidade</a>
+    <a href="#galeria">Galeria</a>
 </nav>
-
-<section id="hero">
-    <h2>Produzir hoje pensando no amanhã</h2>
-    <p>O agronegócio sustentável une tecnologia, produtividade e preservação ambiental para garantir alimentos e qualidade de vida às futuras gerações.</p>
-    <button onclick="mostrarMensagem()">Saiba Mais</button>
-</section>
 
 <section id="sobre">
     <h2>Sobre o Tema</h2>
-    <p>
-        O agro é um dos pilares da economia e da segurança alimentar.
-        Com práticas sustentáveis, é possível aumentar a produção e preservar os recursos naturais.
+    <p style="text-align:center; max-width:900px; margin:auto;">
+        O agronegócio sustentável busca aumentar a produção de alimentos
+        utilizando tecnologias modernas e práticas responsáveis que preservam
+        a água, o solo e a biodiversidade. Produzir e conservar podem caminhar juntos.
     </p>
 </section>
 
@@ -136,26 +158,38 @@ footer {
 
     <div class="cards">
         <div class="card">
-            <h3>🌾 Maior Produtividade</h3>
-            <p>Uso eficiente de tecnologias e recursos.</p>
+            <h3>🌾 Maior Produção</h3>
+            <p>Tecnologias modernas aumentam a eficiência no campo.</p>
         </div>
 
         <div class="card">
-            <h3>💧 Preservação da Água</h3>
-            <p>Manejo responsável dos recursos hídricos.</p>
+            <h3>💧 Economia de Água</h3>
+            <p>Sistemas inteligentes reduzem desperdícios.</p>
         </div>
 
         <div class="card">
-            <h3>🌳 Conservação Ambiental</h3>
-            <p>Proteção do solo e da biodiversidade.</p>
+            <h3>🌳 Preservação Ambiental</h3>
+            <p>Proteção das florestas, do solo e dos recursos naturais.</p>
         </div>
     </div>
 </section>
 
-<section id="sustentabilidade">
-    <h2>Sustentabilidade no Campo</h2>
-    <p>
-        O futuro depende da integração entre produção agrícola e preservação ambiental.
+<section id="galeria">
+    <h2>Galeria do Campo</h2>
+
+    <div class="galeria">
+        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+    </div>
+</section>
+
+<section>
+    <h2>Mensagem Final</h2>
+    <p style="text-align:center; max-width:900px; margin:auto;">
+        Um agro forte é aquele que produz alimentos, gera empregos e riqueza,
+        mas também preserva o meio ambiente para as futuras gerações.
     </p>
 </section>
 
@@ -164,8 +198,8 @@ footer {
 </footer>
 
 <script>
-function mostrarMensagem() {
-    alert("O futuro sustentável depende do equilíbrio entre produção agrícola e preservação ambiental! 🌱");
+function mensagem(){
+    alert("Produzir com responsabilidade é garantir um futuro sustentável para todos! 🌱");
 }
 </script>
 
